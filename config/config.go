@@ -5,18 +5,18 @@ import (
 
 	"github.com/joho/godotenv"
 
-	"bellchi/logger"
+	"erp/logger"
 )
 
 type Config struct {
 	HTTPPort string
 
-	DBHost    string
-	DBPort    string
-	DBUser    string
-	DBName    string
-	DBPwd     string
-	DBSSLMode string
+	DBHOST    string
+	DBPORT    string
+	DBUSER    string
+	DBNAME    string
+	DBPWD     string
+	DBSSLMODE string
 
 	UploadPath string
 }
@@ -35,25 +35,24 @@ func LoadAppConfig() error {
 	AppConfig = Config{
 		HTTPPort: getEnvStr("HTTPPort", "9090"),
 
-		DBHost:    getEnvStr("DBHost", "localhost"),
-		DBPort:    getEnvStr("DBPort", "5432"),
-		DBUser:    getEnvStr("DBUser", "postgres"),
-		DBName:    getEnvStr("DBName", "bellchi"),
-		DBPwd:     getEnvStr("DBPwd", "s1ea021274"),
-		DBSSLMode: getEnvStr("DBSSLMode", "disable"),
+		DBHOST:    getEnvStr("DBHOST", "localhost"),
+		DBPORT:    getEnvStr("DBPORT", "5432"),
+		DBUSER:    getEnvStr("DBUSER", "postgres"),
+		DBNAME:    getEnvStr("DBNAME", "bellchi"),
+		DBPWD:     getEnvStr("DBPWD", "s1ea021274"),
+		DBSSLMODE: getEnvStr("DBSSLMODE", "disable"),
 
 		UploadPath: getEnvStr("UploadPath", "uploads/"),
 	}
 
 	logger.Log("ENV", "Defined environment variables", []logger.LogDetail{
 		{Key: "HTTPPort", Value: AppConfig.HTTPPort},
-		{Key: "DBHost", Value: AppConfig.DBHost},
-		{Key: "DBPort", Value: AppConfig.DBPort},
-		{Key: "DBUser", Value: AppConfig.DBUser},
-		{Key: "DBName", Value: AppConfig.DBName},
-		{Key: "DBPwd", Value: AppConfig.DBPwd},
-		{Key: "DBSSLMode", Value: AppConfig.DBSSLMode},
-		{Key: "UploadPath", Value: AppConfig.UploadPath},
+		{Key: "DBHOST", Value: AppConfig.DBHOST},
+		{Key: "DBPORT", Value: AppConfig.DBPORT},
+		{Key: "DBUSER", Value: AppConfig.DBUSER},
+		{Key: "DBNAME", Value: AppConfig.DBNAME},
+		{Key: "DBPWD", Value: AppConfig.DBPWD},
+		{Key: "DBSSLMODE", Value: AppConfig.DBSSLMODE},
 	})
 	return nil
 }
